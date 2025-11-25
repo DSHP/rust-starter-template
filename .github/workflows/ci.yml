@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  rust-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy, llvm-tools
+      - name: Cache cargo registry & build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Install tools
+        run: |
+          cargo install cargo-deny cargo-audit cargo-nextest cargo-tarpaulin cargo-chef
+
+      - name: Format check
+        run: cargo fmt -- --check
+
+      - name: Clippy (pedantic + deny warnings)
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Security audit
+        run: cargo audit
+
+      - name: Dependency policy
+        run: cargo deny check
+
+      - name: Fast tests (nextest)
+        run: cargo nextest run --all-features
+
+      - name: Test coverage (fail if <90%)
+        run: |
+          cargo tarpaulin --fail-under 90 --all-features --timeout 120
+
+      - name: Build (release)
+        run: cargo build --release

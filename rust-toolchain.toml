@@ -1,0 +1,5 @@
+[toolchain]
+channel = "stable"          # or "1.82.0" if you want to pin exactly
+components = [ "rustfmt", "clippy", "llvm-tools" ]
+targets = [ "x86_64-unknown-linux-gnu" ]  # add more if you cross-compile
+profile = "minimal"

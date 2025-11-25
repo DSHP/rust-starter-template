@@ -1,0 +1,21 @@
+[package]
+name = "rust-template"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+thiserror = "1"
+
+[dev-dependencies]
+# keep tests fast
+cargo-nextest = { version = "0.9", optional = true }
+
+[features]
+default = []
+# example: full = ["some-heavy-crate"]
+
+# Enable strict Clippy in dev
+[lints.clippy]
+pedantic = "warn"
+nursery = "warn"
+cargo = "warn"

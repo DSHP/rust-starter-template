@@ -1,0 +1,26 @@
+[advisories]
+vulnerability = "deny"
+unmaintained = "warn"
+notice = "warn"
+ignore = [
+    # example: "RUSTSEC-2020-0159"  # only if you really have to
+]
+
+[bans]
+multiple_versions = "deny"
+wildcards = "deny"
+highlight = "all"
+
+[licenses]
+unlicensed = "deny"
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-DFS-2016",
+    "OpenSSL",
+]
+copyleft = "warn"
+default = "deny"
+confidence = 0.8

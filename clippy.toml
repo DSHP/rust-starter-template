@@ -1,0 +1,3 @@
+# Make these pedantic lints deny-by-default (hard errors in CI)
+avoid_breaking_exported_api = false
+missing_safety_doc = true
